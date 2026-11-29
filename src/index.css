@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Ruang Kita design tokens.
+  Layout: calm rooms of pastel colour around one royal-blue anchor; big rounded targets, generous air.
+*/
+:root {
+  --bg: #f6f8fe;
+  --surface: #ffffff;
+  --ink: #0f1b3d;
+  --muted: #4a5578;
+  --line: #dde3f3;
+  --shadow: rgba(16, 34, 92, 0.12);
+
+  --primary: #0035ad;        /* royal blue from the brand palette */
+  --primary-strong: #00287f;
+  --on-primary: #ffffff;
+  --accent: #f4e11b;         /* bright yellow from the brand palette */
+  --on-accent: #0f1b3d;
+
+  --p-sky: #dde9ff;
+  --p-mint: #d6f4e6;
+  --p-sun: #fff3bf;
+  --p-lilac: #ebe4ff;
+  --p-peach: #ffe6d6;
+
+  --good: #146c43;
+  --good-bg: #dcf5e8;
+  --hint: #7a4a00;
+  --hint-bg: #fff1cf;
+
+  --focus: #f4e11b;
+  --focus-ring: #0035ad;
+
+  --font-display: 'Fredoka', 'Lexend', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Lexend', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --text-scale: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0c1328;
+    --surface: #151e3a;
+    --ink: #eef2ff;
+    --muted: #b3bddc;
+    --line: #2a3660;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --primary: #9db8ff;
+    --primary-strong: #c3d4ff;
+    --on-primary: #0b1430;
+    --accent: #f4e11b;
+    --on-accent: #0f1b3d;
+    --p-sky: #1b2c58;
+    --p-mint: #143d33;
+    --p-sun: #3a3313;
+    --p-lilac: #2b2452;
+    --p-peach: #43281c;
+    --good: #8fe3b6;
+    --good-bg: #123b2a;
+    --hint: #ffd98a;
+    --hint-bg: #3d2e0e;
+    --focus: #f4e11b;
+    --focus-ring: #f4e11b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0c1328;
+  --surface: #151e3a;
+  --ink: #eef2ff;
+  --muted: #b3bddc;
+  --line: #2a3660;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --primary: #9db8ff;
+  --primary-strong: #c3d4ff;
+  --on-primary: #0b1430;
+  --accent: #f4e11b;
+  --on-accent: #0f1b3d;
+  --p-sky: #1b2c58;
+  --p-mint: #143d33;
+  --p-sun: #3a3313;
+  --p-lilac: #2b2452;
+  --p-peach: #43281c;
+  --good: #8fe3b6;
+  --good-bg: #123b2a;
+  --hint: #ffd98a;
+  --hint-bg: #3d2e0e;
+  --focus: #f4e11b;
+  --focus-ring: #f4e11b;
+  color-scheme: dark;
+}
+
+/* High contrast: set by the accessibility panel, wins over both themes. */
+:root.rk-contrast {
+  --bg: #000000;
+  --surface: #000000;
+  --ink: #ffffff;
+  --muted: #ffffff;
+  --line: #ffffff;
+  --shadow: transparent;
+  --primary: #ffe600;
+  --primary-strong: #ffffff;
+  --on-primary: #000000;
+  --accent: #ffe600;
+  --on-accent: #000000;
+  --p-sky: #000000;
+  --p-mint: #000000;
+  --p-sun: #000000;
+  --p-lilac: #000000;
+  --p-peach: #000000;
+  --good: #7dffb0;
+  --good-bg: #000000;
+  --hint: #ffe600;
+  --hint-bg: #000000;
+  --focus: #00e5ff;
+  --focus-ring: #00e5ff;
+  color-scheme: dark;
+}
+:root.rk-contrast .rk-card,
+:root.rk-contrast .rk-tile,
+:root.rk-contrast button,
+:root.rk-contrast .rk-outline { border: 2px solid #ffffff !important; }
+:root.rk-contrast .rk-decor { display: none !important; }
+:root.rk-contrast a { text-decoration: underline; }
+
+:root.rk-readable { --font-body: 'Atkinson Hyperlegible', 'Lexend', system-ui, sans-serif; --font-display: 'Atkinson Hyperlegible', 'Lexend', system-ui, sans-serif; }
+:root.rk-readable body { letter-spacing: 0.02em; word-spacing: 0.08em; }
+
+:root.rk-simple .rk-decor { display: none !important; }
+
+:root.rk-underline a { text-decoration: underline; text-underline-offset: 3px; }
+
+html { font-size: var(--text-scale); scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; }
+
+/* Always-visible focus: two-tone ring readable on any background. */
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--focus-ring);
+  border-radius: 12px;
+}
+:root.rk-strong-focus :focus { outline: 4px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 8px var(--focus-ring); }
+
+.rk-gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Gentle motion only. */
+@keyframes rk-pop { 0% { transform: scale(0.96); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes rk-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.rk-pop { animation: rk-pop 0.25s ease-out; }
+.rk-float { animation: rk-float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+:root.rk-reduce-motion *, :root.rk-reduce-motion *::before, :root.rk-reduce-motion *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+:root.rk-reduce-motion { scroll-behavior: auto; }
+
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--surface);
+}
+
+/* Page headings receive focus on navigation for screen readers; they are not controls, so no ring. */
+[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; box-shadow: none; }
+
+@keyframes rk-breathe { 0%, 100% { transform: scale(0.85); } 50% { transform: scale(1.1); } }
+.rk-breathe { animation: rk-breathe 8s ease-in-out infinite; }
+
+/* Screen-reader-only text is absolutely positioned; keep it inside horizontal scrollers
+   so it never widens the page. */
+.overflow-x-auto { position: relative; }
